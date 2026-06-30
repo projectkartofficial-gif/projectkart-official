@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectKart — Premium Final Year Academic Projects</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Get high-quality, verified final year engineering and computer science projects complete with source code, report documents, synopses, and expert installation support." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Libraries via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor (Soldering Iron style) -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring">
+      <div class="soldering-iron">
+        <div class="iron-handle"></div>
+        <div class="iron-shaft"></div>
+        <div class="iron-tip-glow"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Intro Screen -->
+  <div id="loader" class="loader-container" role="dialog" aria-modal="true" aria-label="Compiling project catalog">
+    <div class="loader-background-glow"></div>
+    <div class="loader-scanlines"></div>
+    <div class="loader-matrix-rain" id="matrix-rain"></div>
+    
+    <div class="loader-terminal-wrapper">
+      <div class="loader-terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">~/project-kart</span>
+      </div>
+      <div class="loader-terminal-body font-mono" id="terminal-text">
+        <div class="line"><span class="text-cyan-400">~/project-kart</span></div>
+        <div class="line"><span class="text-green-400">$</span> <span class="l1"></span><span class="cursor-blink">▍</span></div>
+        <div class="line"><span class="text-green-400">$</span> <span class="l2"></span></div>
+        <div class="line"><span class="text-green-400">$</span> <span class="l3"></span></div>
+        <div class="line l4 text-gray-400"></div>
+        <div class="line l5 text-gray-300"></div>
+        <div class="line l6 text-cyan-400"></div>
+      </div>
+    </div>
+    
+    <div class="loader-code-footer font-mono" id="code-footer">
+      <span class="keyword-const">const</span> store <span class="operator">=</span> <span class="keyword-init">sync</span><span class="bracket">(</span>catalog<span class="bracket">)</span> <span class="arrow">=></span> <span class="bracket">{</span> <span class="keyword-return">return</span> catalog.verify<span class="bracket">(</span>p<span class="bracket">)</span> <span class="operator">&&</span> deployLocal<span class="bracket">(</span>p<span class="bracket">)</span> <span class="bracket">}</span>
+      <div class="loader-glow-bar" id="glow-bar"></div>
+    </div>
+  </div>
+
+  <!-- Floating Glow Background -->
+  <div class="ambient-glow-container" aria-hidden="true">
+    <div id="glow-blob-a" class="glow-blob blob-a"></div>
+    <div id="glow-blob-b" class="glow-blob blob-b"></div>
+    <div id="glow-blob-c" class="glow-blob blob-c"></div>
+    <canvas id="ambient-particles" class="particles-canvas"></canvas>
+  </div>
+
+  <!-- Fixed Header Navigation -->
+  <header class="navbar-header" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo select-none">
+        <span class="logo-text">ProjectKart</span>
+      </a>
+      
+      <nav class="nav-links-desktop">
+        <a href="#about" class="nav-item" data-section="about">Process</a>
+        <a href="#projects" class="nav-item" data-section="projects">Catalog</a>
+        <a href="#experience" class="nav-item" data-section="experience">Milestones</a>
+        <a href="#project-submission" class="nav-item" data-section="project-submission">Submit Project</a>
+        <div class="nav-indicator" id="nav-indicator"></div>
+      </nav>
+      
+      <div class="nav-actions">
+        <a href="#project-submission" class="btn-talk">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="talk-icon">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke="url(#btn-gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="btn-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#22d3ee"/>
+                <stop offset="1" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="talk-text">Get Synopsis</span>
+        </a>
+        
+        <button class="nav-toggle" id="menu-toggle" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="burger-icon">
+            <path class="burger-line line-top" d="M4 7h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path class="burger-line line-mid" d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path class="burger-line line-bot" d="M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Side Drawer -->
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <span class="logo-text">ProjectKart</span>
+        <button class="drawer-close" id="drawer-close" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-links">
+        <a href="#about" class="drawer-item">Process</a>
+        <a href="#projects" class="drawer-item">Catalog</a>
+        <a href="#experience" class="drawer-item">Milestones</a>
+        <a href="#project-submission" class="drawer-item">Submit Project</a>
+      </div>
+      <div class="drawer-footer">
+        <a href="#project-submission" class="btn-talk w-full flex justify-center py-4">Get Synopsis</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-wrapper" id="hero-bg-wrapper">
+      <div class="hero-grid-pattern" id="hero-grid-pattern"></div>
+      <video class="hero-video-bg" autoplay loop muted playsinline aria-hidden="true">
+        <source src="images/background.mp4" type="video/mp4" />
+        <source src="background.mp4" type="video/mp4" />
+        <source src="https://vjs.zencdn.net/v/oceans.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-video-overlay"></div>
+    </div>
+    
+    <div class="hero-content-wrapper">
+      <div class="hero-content">
+        <h1 class="hero-name">Academic Projects</h1>
+        <p class="hero-subhead">Verified high-quality final year projects with source code, synopses, and expert installation setup.</p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn-primary">Browse Catalog</a>
+          <a href="#project-submission" class="btn-secondary">Request Custom Idea</a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://www.instagram.com/projectkart_official004/" target="_blank" rel="noreferrer" aria-label="Instagram" class="social-icon">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+    <path d="M7.75 2C4.57 2 2 4.57 2 7.75v8.5C2 19.43 4.57 22 7.75 22h8.5C19.43 22 22 19.43 22 16.25v-8.5C22 4.57 19.43 2 16.25 2h-8.5zm0 2h8.5C18.33 4 20 5.67 20 7.75v8.5C20 18.33 18.33 20 16.25 20h-8.5C5.67 20 4 18.33 4 16.25v-8.5C4 5.67 5.67 4 7.75 4zm8.75 1a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
+  </svg>
+</a>
+          <a href="https://github.com/projectkartofficial-gif" target="_blank" rel="noreferrer" aria-label="GitHub" class="social-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/project-kart-40b2a1419/" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="social-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@ProjectKart-official" target="_blank" rel="noreferrer" aria-label="YouTube" class="social-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.108C19.53 3.54 12 3.54 12 3.54s-7.53 0-9.388.515A3.003 3.003 0 0 0 .502 6.163C0 8.07 0 12 0 12s0 3.93.502 5.837a3.003 3.003 0 0 0 2.11 2.108C4.47 20.46 12 20.46 12 20.46s7.53 0 9.388-.515a3.003 3.003 0 0 0 2.11-2.108C24 15.93 24 12 24 12s0-3.93-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="about-container">
+      
+      <!-- Grid Columns: Orbit and Tab Card | Stats Cards -->
+      <div class="about-grid">
+        
+        <!-- Column 1: Orbiting Profile & Tabs -->
+        <div class="about-col-left">
+          
+          <!-- Skill Orbit Visualizer -->
+          <div class="orbit-visualizer" id="orbit-visualizer">
+            <div class="orbit-avatar-wrapper">
+              <div class="orbit-avatar-border">
+                <div class="orbit-avatar-image" style="background-image: url('images/orbital.png');"></div>
+              </div>
+              <div class="orbit-pulse"></div>
+            </div>
+            
+            <svg class="orbit-svg" id="orbit-svg" viewBox="0 0 360 360" width="360" height="360">
+              <circle cx="180" cy="180" r="130" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" fill="none"></circle>
+            </svg>
+            
+            <div class="orbit-nodes-container" id="orbit-nodes">
+              <!-- Orbiter items generated by JavaScript -->
+            </div>
+            
+            <div class="orbit-subtext-container">
+              <p class="orbit-subtext">Comprehensive Project Packages including Code, Documentation, Reports & PPT guides</p>
+            </div>
+          </div>
+          
+          <!-- Tabbed Card (Why Us/Process) -->
+          <div class="tabs-card">
+            <div class="tabs-header">
+              <button class="tab-btn active" id="btn-tab-education" data-tab="education">
+                <span class="tab-icon">🚀</span> Why Only we
+              </button>
+              <button class="tab-btn" id="btn-tab-achievements" data-tab="achievements">
+                <span class="tab-icon">📋</span> Our Services
+              </button>
+              <div class="tabs-slider" id="tabs-indicator"></div>
+            </div>
+            
+            <div class="tabs-body">
+              
+              <!-- Tab Content: Why Us -->
+              <div class="tab-content active" id="tab-education">
+                <div class="timeline-wrapper">
+                  <div class="timeline-line"></div>
+                  
+                  <div class="timeline-item">
+                    <span class="timeline-node" style="background-color: #22d3ee;"></span>
+                    <div class="timeline-card">
+                      <div class="timeline-meta">
+                        <span class="timeline-badge" style="color: #22d3ee; background: rgba(34,211,238,0.15); border-color: rgba(34,211,238,0.2);">Code & Doc</span>
+                        <span class="timeline-dot-sep">•</span>
+                        <span class="timeline-score">100% Complete</span>
+                      </div>
+                      <h4 class="timeline-degree">Full Deliverables Included</h4>
+                      <p class="timeline-inst">You get the source code, libraries, IEEE format project report, and synopses.</p>
+                    </div>
+                  </div>
+                  
+                  <div class="timeline-item">
+                    <span class="timeline-node" style="background-color: #34d399;"></span>
+                    <div class="timeline-card">
+                      <div class="timeline-meta">
+                        <span class="timeline-badge" style="color: #34d399; background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.2);">Deploy Support</span>
+                        <span class="timeline-dot-sep">•</span>
+                        <span class="timeline-score">Live Installation</span>
+                      </div>
+                      <h4 class="timeline-degree">24/7 Setup Assistance</h4>
+                      <p class="timeline-inst">Our team connects via AnyDesk or TeamViewer to deploy and run the project on your system.</p>
+                    </div>
+                  </div>
+                  
+                  <div class="timeline-item">
+                    <span class="timeline-node" style="background-color: #f87171;"></span>
+                    <div class="timeline-card">
+                      <div class="timeline-meta">
+                        <span class="timeline-badge" style="color: #f87171; background: rgba(248,113,113,0.15); border-color: rgba(248,113,113,0.2);">Plagiarism</span>
+                        <span class="timeline-dot-sep">•</span>
+                        <span class="timeline-score">Zero Copying</span>
+                      </div>
+                      <h4 class="timeline-degree">Plagiarism Free Code</h4>
+                      <p class="timeline-inst">All codebases are built modularly with unique formatting, ensuring passing marks in universities.</p>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+              
+              <!-- Tab Content: Process Guide -->
+              <div class="tab-content" id="tab-achievements">
+                <div class="achieve-grid">
+                  
+                  <div class="achieve-card">
+                    <div class="achieve-card-content">
+                      <div class="achieve-header">
+                        <h4 class="achieve-title">1. WEB APPLICATIONS</h4>
+                        <span class="achieve-badge">🔍</span>
+                      </div>
+                      <p class="achieve-sub">Custom business and portfolio websites
+Responsive design for mobile, tablet, and desktop <br>
+E-commerce website development <br>
+SEO-friendly and high-performance solutions<br>
+Participating in code reviews and providing constructive feedback to other developers.</p>
+                    </div>
+                  </div>
+                  
+                  <div class="achieve-card">
+                    <div class="achieve-card-content">
+                      <div class="achieve-header">
+                        <h4 class="achieve-title">2. Mobile Application Development</h4>
+                        <span class="achieve-badge">📄</span>
+                      </div>
+                      <p class="achieve-sub">Android and iOS application development
+User-friendly UI/UX design
+API and database integration
+App deployment and maintenance services</p>
+                    </div>
+                  </div>
+                  
+                  <div class="achieve-card">
+                    <div class="achieve-card-content">
+                      <div class="achieve-header">
+                        <h4 class="achieve-title">3.IoT Application Development</h4>
+                        <span class="achieve-badge">💳</span>
+                      </div>
+                      <p class="achieve-sub">Smart device monitoring and control systems
+Sensor integration and data acquisition
+Cloud connectivity and remote access
+Home, industrial, and agricultural automation
+Real-time analytics and notifications</p>
+                    </div>
+                  </div>
+                  
+                  <div class="achieve-card">
+                    <div class="achieve-card-content">
+                      <div class="achieve-header">
+                        <h4 class="achieve-title">4.AI Product Development</h4>
+                        <span class="achieve-badge">💻</span>
+                      </div>
+                      <p class="achieve-sub">Machine Learning and Deep Learning solutions
+AI-powered chatbots and virtual assistants
+Predictive analytics and recommendation systems
+Computer Vision and image processing
+Custom AI model training and deployment</p>
+                    </div>
+                  </div>
+
+                  <div class="achieve-card">
+                    <div class="achieve-card-content">
+                      <div class="achieve-header">
+                        <h4 class="achieve-title">5.PCB Design</h4>
+                        <span class="achieve-badge">💳</span>
+                      </div>
+                      <p class="achieve-sub">Single-layer and multi-layer PCB design
+Circuit schematic creation and simulation
+Component selection and optimization
+Gerber file generation for manufacturing
+Prototype testing and validation</p>
+                    </div>
+                  </div>
+
+                  <div class="achieve-card">
+                    <div class="achieve-card-content">
+                      <div class="achieve-header">
+                        <h4 class="achieve-title">6.Hardware Product Development</h4>
+                        <span class="achieve-badge">💳</span>
+                      </div>
+                      <p class="achieve-sub">Embedded system design and development
+Microcontroller and sensor interfacing
+Prototype fabrication and testing
+Custom electronic product development
+End-to-end hardware consulting</p>
+                    </div>
+                  </div>
+
+                  <div class="achieve-card">
+                    <div class="achieve-card-content">
+                      <div class="achieve-header">
+                        <h4 class="achieve-title">7.3D Printing & Design</h4>
+                        <span class="achieve-badge">💳</span>
+                      </div>
+                      <p class="achieve-sub">3D CAD modeling and product visualization
+Rapid prototyping services
+Functional and decorative part printing
+Product redesign and customization
+STL file preparation and optimization</p>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+              
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Column 2: LeetCode & GitHub Stats -->
+        <div class="about-col-right">
+          
+          <!-- Catalog Metrics Card -->
+          <div class="stats-glass-card">
+            <div class="card-title-row">
+              <span class="card-icon">📊</span>
+              <h3 class="card-heading-gradient">Catalog Stats</h3>
+            </div>
+            
+            <div class="leetcode-stats-row">
+              <div class="leetcode-circle-progress">
+                <svg viewBox="0 0 96 96" width="96" height="96" class="-rotate-90">
+                  <circle cx="48" cy="48" r="42" stroke="rgba(255,255,255,0.06)" stroke-width="6" fill="none"></circle>
+                  <circle cx="48" cy="48" r="42" stroke="url(#leetcode-gradient)" stroke-width="6" stroke-dasharray="264" stroke-dashoffset="52" fill="none" stroke-linecap="round"></circle>
+                  <defs>
+                    <linearGradient id="leetcode-gradient" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#22d3ee"></stop>
+                      <stop offset="1" stop-color="#a78bfa"></stop>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="circle-center-text">
+                  <span class="circle-top-num">120+</span>
+                  <span class="circle-bot-num">Projects</span>
+                </div>
+              </div>
+              
+              <div class="leetcode-badges-grid">
+                <div class="badge-item-mini">
+                  <span class="badge-lbl">Success Rate</span>
+                  <span class="badge-val">99%</span>
+                </div>
+                <div class="badge-item-mini">
+                  <span class="badge-lbl">Downloads</span>
+                  <span class="badge-val">2.5k</span>
+                </div>
+                <div class="badge-item-mini">
+                  <span class="badge-lbl">Avg Rating</span>
+                  <span class="badge-val">4.9★</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="leetcode-difficulty-list">
+              <div class="diff-bar-item">
+                <div class="diff-meta">
+                  <span class="diff-label">Web Apps / Cloud Systems</span>
+                  <span class="diff-solved">50+ Projects Available</span>
+                </div>
+                <div class="diff-track"><div class="diff-fill easy" style="width: 75%"></div></div>
+              </div>
+              <div class="diff-bar-item">
+                <div class="diff-meta">
+                  <span class="diff-label">AI / Machine Learning / Python</span>
+                  <span class="diff-solved">42 Projects Available</span>
+                </div>
+                <div class="diff-track"><div class="diff-fill medium" style="width: 60%"></div></div>
+              </div>
+              <div class="diff-bar-item">
+                <div class="diff-meta">
+                  <span class="diff-label">IoT / Robotics / Hardware</span>
+                  <span class="diff-solved">28 Projects Available</span>
+                </div>
+                <div class="diff-track"><div class="diff-fill hard" style="width: 40%"></div></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Quality Parameters Card -->
+          <div class="stats-glass-card">
+            <div class="card-title-row justify-between">
+              <div class="flex items-center gap-3">
+                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                </svg>
+                <h3 class="card-heading-gradient">Quality Control</h3>
+              </div>
+              <span class="github-grade" style="color: #34d399;">A+</span>
+            </div>
+            
+            <div class="github-stats-list">
+              <div class="gh-stat-item">
+                <span class="gh-stat-lbl">✓ Codebase Bug Verification:</span>
+                <span class="gh-stat-val">100% Passed</span>
+              </div>
+              <div class="gh-stat-item">
+                <span class="gh-stat-lbl">✓ Plagiarism Verification Rate:</span>
+                <span class="gh-stat-val">Under 10%</span>
+              </div>
+              <div class="gh-stat-item">
+                <span class="gh-stat-lbl">✓ Report Doc Compliance:</span>
+                <span class="gh-stat-val">IEEE Standards</span>
+              </div>
+              <div class="gh-stat-item">
+                <span class="gh-stat-lbl">✓ Installation Support Response:</span>
+                <span class="gh-stat-val">&lt; 2 hrs SLA</span>
+              </div>
+            </div>
+            
+            <div class="github-languages-bar">
+              <div class="languages-track">
+                <div class="lang-chunk" style="width: 50%; background-color: #3572A5;" title="Python 50%"></div>
+                <div class="lang-chunk" style="width: 25%; background-color: #f1e05a;" title="JavaScript 25%"></div>
+                <div class="lang-chunk" style="width: 15%; background-color: #2b7489;" title="TypeScript 15%"></div>
+                <div class="lang-chunk" style="width: 10%; background-color: #b07219;" title="Java 10%"></div>
+              </div>
+              <div class="languages-legend">
+                <span class="legend-item"><span class="legend-dot" style="background-color: #3572A5;"></span> Python</span>
+                <span class="legend-item"><span class="legend-dot" style="background-color: #f1e05a;"></span> JS / Node</span>
+                <span class="legend-item"><span class="legend-dot" style="background-color: #2b7489;"></span> TS</span>
+                <span class="legend-item"><span class="legend-dot" style="background-color: #b07219;"></span> Java / IoT</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+    </div>
+  </section>
+
+
+
+  <!-- Featured Projects Section -->
+  <section class="projects-section" id="projects">
+    <div class="projects-bg-glows">
+      <div class="project-radial-glow blob-left" id="proj-glow-left"></div>
+      <div class="project-radial-glow blob-right" id="proj-glow-right"></div>
+      <div class="project-grid-overlay"></div>
+    </div>
+    
+    <div class="projects-container">
+      <div class="projects-section-header">
+        <span class="project-section-subtitle">Catalog</span>
+        <h2 class="project-section-title">Best Selling <span class="accent-color-gradient">Projects</span></h2>
+        <p class="project-section-desc">Fully tested source codes, synopses, diagrams, and setups delivered instantly</p>
+      </div>
+      
+      <div class="projects-slider-wrapper">
+        <div class="project-slides" id="project-slides-container">
+          <!-- Slide items rendered by JavaScript -->
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <button class="slider-arrow prev" id="proj-prev-btn" aria-label="Previous project">
+          <svg class="arrow-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <button class="slider-arrow next" id="proj-next-btn" aria-label="Next project">
+          <svg class="arrow-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Dot Indicators & Slides Count -->
+      <div class="projects-slider-footer">
+        <div class="dots-indicators" id="proj-dots-container"></div>
+        <div class="slider-counter" id="proj-counter">
+          <span class="current-slide" id="proj-current-num">01</span>
+          <span class="counter-divider">/</span>
+          <span class="total-slides" id="proj-total-num">04</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Milestone Timeline Section -->
+  <section class="experience-section" id="experience">
+    <div class="exp-bg-glows">
+      <div class="exp-glow-top"></div>
+      <div class="exp-glow-bot"></div>
+    </div>
+    
+    <div class="experience-container">
+      <div class="exp-header">
+        <h2 class="exp-title">Store Milestones</h2>
+        <p class="exp-subtitle">Our journey of delivering high-scoring projects to students worldwide.</p>
+      </div>
+      
+      <div class="exp-timeline">
+        <div class="exp-timeline-line"></div>
+        
+        <div class="exp-timeline-cards" id="exp-cards-container">
+          
+          <div class="exp-timeline-card-wrapper" data-index="0">
+            <div class="exp-node-icon" style="color: #06b6d4;">🚀</div>
+            <div class="exp-card">
+              <span class="exp-year" style="color: #06b6d4;">2026 – Expansion</span>
+              <h3 class="exp-role">Shipping</h3>
+              <h4 class="exp-company" style="color: #a855f7;">Global Hardware Kits</h4>
+              <p class="exp-desc">Launched door-to-door delivery of pre-assembled IoT and Embedded Robotics hardware boards along with codes, synopsis files, and wireframe setup schemes.</p>
+            </div>
+          </div>
+          
+          <div class="exp-timeline-card-wrapper" data-index="1">
+            <div class="exp-node-icon" style="color: #10B981;">📈</div>
+            <div class="exp-card">
+              <span class="exp-year" style="color: #10B981;">2025 – Scale</span>
+              <h3 class="exp-role">2500+ Graduated Students</h3>
+              <h4 class="exp-company" style="color: #a855f7;">Grade Success Metric</h4>
+              <p class="exp-desc">Established college coordinator partnerships. Enabled automated direct synopsis downloads and secure payment platforms.</p>
+            </div>
+          </div>
+          
+          <div class="exp-timeline-card-wrapper" data-index="2">
+            <div class="exp-node-icon" style="color: #8B5CF6;">🔧</div>
+            <div class="exp-card">
+              <span class="exp-year" style="color: #8B5CF6;">2024 – Support</span>
+              <h3 class="exp-role">Live Deployment Desk</h3>
+              <h4 class="exp-company" style="color: #a855f7;">Remote Setup Team</h4>
+              <p class="exp-desc">Added live Zoom/AnyDesk engineering support desk to help students run code, set up IDE dependencies, and compile databases without errors.</p>
+            </div>
+          </div>
+          
+          <div class="exp-timeline-card-wrapper" data-index="3">
+            <div class="exp-node-icon" style="color: #F59E0B;">🌱</div>
+            <div class="exp-card">
+              <span class="exp-year" style="color: #F59E0B;">2023 – Launch</span>
+              <h3 class="exp-role">Portal Launch</h3>
+              <h4 class="exp-company" style="color: #a855f7;">15 Core Catalog</h4>
+              <p class="exp-desc">Started with 15 highly demand-focused python machine learning and full stack node web application projects, completely documented.</p>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables Preview Slider (Envelope cards) -->
+  <section class="certificates-section" id="certificates">
+    <div class="cert-bg-glows">
+      <div class="cert-glow-left"></div>
+      <div class="cert-glow-right"></div>
+    </div>
+    
+    <div class="certificates-container">
+      <header class="cert-section-header">
+        <span class="cert-subtitle">Project Inclusions</span>
+        <h2 class="cert-title">Complete <span class="cert-accent-gradient">Deliverables</span></h2>
+        <p class="cert-desc">Hover over the envelope envelopes to reveal files included in your project download package.</p>
+      </header>
+      
+      <div class="cert-slider-outer">
+        <div class="cert-track-wrapper">
+          <div class="cert-track" id="cert-track">
+            <!-- Envelope templates generated in JavaScript -->
+          </div>
+        </div>
+        
+        <!-- Slider Arrows -->
+        <button class="cert-arrow prev" id="cert-prev-btn" aria-label="Previous deliverables">
+          <svg class="cert-arrow-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <button class="cert-arrow next" id="cert-next-btn" aria-label="Next deliverables">
+          <svg class="cert-arrow-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Indicators -->
+      <div class="cert-dots-container" id="cert-dots-container"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="test-bg-glows">
+      <div class="test-glow-left"></div>
+      <div class="test-glow-right"></div>
+    </div>
+    
+    <div class="testimonials-container">
+      <h2 class="test-section-title">
+        <span class="accent-text-gradient">Student Experiences</span>
+      </h2>
+      
+      <!-- Sliding Quotes Window -->
+      <div class="quotes-slider-window">
+        <div class="quotes-track" id="quotes-track">
+          <!-- Quotes slides generated here -->
+        </div>
+      </div>
+      
+      <!-- Mini Client Cards -->
+      <div class="testimonial-clients-grid" id="testimonial-clients">
+        <!-- Client tiles with profile avatars -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Requirement Submission Section -->
+  <section class="contact-section" id="project-submission">
+    <div class="contact-container">
+      <h2 class="contact-title" id="contact-title-anim">Submit Your Project Requirement</h2>
+      <p class="contact-subtitle">Fill in the details below and our team will review your requirements and contact you with the best solution.</p>
+      
+      <div class="contact-form-card">
+        <form class="contact-form" id="projectForm" enctype="multipart/form-data">
+          <!-- Full Name -->
+          <div class="input-group">
+            <input type="text" id="name" name="name" required placeholder=" " />
+            <label for="name">Full Name *</label>
+          </div>
+          
+          <!-- Email -->
+          <div class="input-group">
+            <input type="email" id="email" name="email" required placeholder=" " />
+            <label for="email">Email Address *</label>
+          </div>
+          
+          <!-- Phone -->
+          <div class="input-group">
+            <input type="tel" id="phone" name="phone" required placeholder=" " />
+            <label for="phone">Phone / WhatsApp Number *</label>
+          </div>
+          
+          <!-- College -->
+          <div class="input-group">
+            <input type="text" id="college" name="college" required placeholder=" " />
+            <label for="college">College Name *</label>
+          </div>
+          
+          <!-- Department -->
+          <div class="input-group">
+            <input type="text" id="department" name="department" placeholder=" " />
+            <label for="department">Department (CSE / AI & DS / IT...)</label>
+          </div>
+          
+          <!-- Project Title -->
+          <div class="input-group">
+            <input type="text" id="projectTitle" name="projectTitle" required placeholder=" " />
+            <label for="projectTitle">Project Title *</label>
+          </div>
+          
+          <!-- Project Type -->
+          <div class="input-group">
+            <select id="projectType" name="projectType" required>
+              <option value="" selected disabled></option>
+              <option>Mini Project</option>
+              <option>Major Project</option>
+              <option>IEEE Project</option>
+              <option>Research Project</option>
+              <option>Final Year Project</option>
+              <option>Custom Project</option>
+            </select>
+            <label for="projectType">Project Type *</label>
+          </div>
+          
+          <!-- Project Domain -->
+          <div class="input-group">
+            <select id="domain" name="domain" required>
+              <option value="" selected disabled></option>
+              <option>Artificial Intelligence</option>
+              <option>Machine Learning</option>
+              <option>Deep Learning</option>
+              <option>Data Science</option>
+              <option>Cyber Security</option>
+              <option>Cloud Computing</option>
+              <option>Blockchain</option>
+              <option>IoT</option>
+              <option>Web Development</option>
+              <option>Android Development</option>
+              <option>Python</option>
+              <option>Java</option>
+              <option>Other</option>
+            </select>
+            <label for="domain">Project Domain *</label>
+          </div>
+          
+          <!-- Project Requirements -->
+          <div class="input-group">
+            <textarea id="requirements" name="requirements" rows="6" required placeholder=" "></textarea>
+            <label for="requirements">Describe Your Project Requirements *</label>
+          </div>
+          
+          <!-- Upload Requirement File -->
+          <div class="input-group">
+            <input type="file" id="projectFile" name="projectFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip" />
+            <label for="projectFile">Upload Synopsis / Requirement File (Optional)</label>
+          </div>
+          
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit" id="btn-submit">
+            <span class="submit-text">Submit Project Request</span>
+            <div class="submit-loader" id="submit-loader"></div>
+          </button>
+        </form>
+        
+        <!-- Success Message -->
+        <div id="contact-success-state" class="success-message-card">
+          <div class="success-icon">✅</div>
+          <h3>Project Submitted Successfully!</h3>
+          <p>Thank you for choosing <strong>ProjectKart</strong>. Our team has received your project request and will contact you shortly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer-section">
+    <div class="footer-bg-glow"></div>
+    
+    <div class="footer-container">
+      <div class="footer-brand-title">
+        <span class="footer-name-gradient">ProjectKart</span>
+      </div>
+      
+      <div class="footer-social-links">
+        <a href="https://github.com/projectkartofficial-gif" target="_blank" rel="noreferrer" aria-label="GitHub" class="footer-social-icon">GitHub Catalog</a>
+        <a href="https://www.youtube.com/@ProjectKart-official" target="_blank" rel="noreferrer" aria-label="YouTube" class="footer-social-icon">YouTube Channel</a>
+        <a href="mailto:projectkartofficial@gmail.com" aria-label="Email" class="footer-social-icon">Support Mail</a>
+      </div>
+      
+      <div class="footer-divider-line"></div>
+      
+      <p class="copyright-text">© <span id="footer-year">2026</span> ProjectKart. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
